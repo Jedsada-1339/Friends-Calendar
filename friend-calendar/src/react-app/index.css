@@ -1,0 +1,218 @@
+:root {
+	color-scheme: light;
+	--bg: #f3efff;
+	--paper: #ffffff;
+	--ink: #35285f;
+	--soft: #6d6394;
+	--line: #ded5f7;
+	--grape: #6a49d8;
+	--pink: #ffc9dc;
+	--peach: #ffd9bd;
+	--butter: #ffeb9e;
+	--mint: #bdeed6;
+	--sky: #c4e4ff;
+	--lilac: #dccdff;
+	--display: "Mali", "Anuphan", sans-serif;
+	font-family: "Anuphan", system-ui, sans-serif;
+	line-height: 1.6;
+	color: var(--ink);
+	background: var(--bg);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1120px; margin: 0 auto; padding: 16px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.35; margin: 0; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.3rem; }
+h3 { font-size: 1.1rem; overflow-wrap: anywhere; }
+p { margin: 0; }
+
+.tone-0 { background: var(--pink); }
+.tone-1 { background: var(--mint); }
+.tone-2 { background: var(--butter); }
+.tone-3 { background: var(--sky); }
+.tone-4 { background: var(--peach); }
+.tone-5 { background: var(--lilac); }
+
+/* ปุ่มและช่องกรอก */
+button, input, select, textarea { font: inherit; color: inherit; }
+button {
+	cursor: pointer;
+	border: 2px solid var(--line);
+	background: var(--paper);
+	border-radius: 999px;
+	padding: 6px 16px;
+}
+button:hover { border-color: var(--grape); }
+button:disabled { opacity: 0.6; cursor: wait; }
+:focus-visible { outline: 3px solid var(--grape); outline-offset: 2px; }
+button.primary {
+	background: var(--grape);
+	border-color: var(--grape);
+	color: #fff;
+	font-weight: 600;
+	padding: 10px 22px;
+	box-shadow: 0 4px 0 #4a2fae;
+}
+button.primary:active { transform: translateY(3px); box-shadow: 0 1px 0 #4a2fae; }
+button.link { border: 0; background: none; padding: 4px 0; color: var(--grape); text-decoration: underline; }
+button.link.danger { color: #b3265a; }
+input, select, textarea {
+	width: 100%;
+	min-width: 0;
+	font-weight: 400;
+	background: var(--paper);
+	border: 2px solid var(--line);
+	border-radius: 14px;
+	padding: 8px 12px;
+}
+form { display: grid; gap: 14px; }
+label { display: grid; gap: 4px; font-weight: 600; min-width: 0; }
+.hint { color: var(--soft); font-size: 0.9rem; }
+.message { border-radius: 14px; padding: 8px 14px; }
+.message.ok { background: var(--mint); }
+.message.error { background: var(--pink); }
+.empty { color: var(--soft); text-align: center; padding: 24px 8px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ส่วนหัว */
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 20px; }
+.top h1 { margin-right: auto; color: var(--grape); }
+.me { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+nav { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+nav button[aria-current] { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+/* วงกลมประจำตัวเพื่อน */
+.avatar {
+	position: relative;
+	display: inline-grid;
+	place-items: center;
+	flex: none;
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	border: 2px solid var(--ink);
+	font-family: var(--display);
+	font-weight: 700;
+}
+.avatar i {
+	position: absolute;
+	right: -6px;
+	bottom: -5px;
+	width: 17px;
+	height: 17px;
+	display: grid;
+	place-items: center;
+	border-radius: 50%;
+	border: 1.5px solid var(--ink);
+	background: var(--paper);
+	font: 700 10px/1 system-ui, sans-serif;
+}
+.avatar.yes i { background: #6fdca8; }
+.avatar.maybe i { background: #ffd84d; }
+.avatar.no i { background: #ff9dbb; }
+.avatar.no { opacity: 0.55; }
+.avatar.pending { border-style: dashed; }
+
+/* หน้าหลัก */
+.home { display: grid; gap: 24px; align-items: start; }
+@media (min-width: 900px) { .home { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); } }
+.board { background: var(--paper); border-radius: 28px; padding: 14px 10px; border: 2px solid var(--line); }
+.monthbar { display: flex; align-items: center; gap: 6px; margin: 0 4px 10px; }
+.monthbar h2 { margin-right: auto; font-size: clamp(1.05rem, 4.5vw, 1.3rem); }
+.monthbar button { white-space: nowrap; padding-inline: 12px; }
+.calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 4px; }
+.weekday { text-align: center; color: var(--soft); font-weight: 600; padding: 4px 0; }
+.day {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 3px;
+	min-height: 66px;
+	padding: 3px 0;
+	border-radius: 12px;
+	border-color: transparent;
+	min-width: 0;
+}
+.day .num { align-self: center; width: 28px; height: 28px; line-height: 28px; border-radius: 50%; }
+.day.today .num { background: var(--grape); color: #fff; font-weight: 600; }
+.day.selected { border-color: var(--grape); background: var(--bg); }
+@media (hover: none) { .day:not(.selected):hover { border-color: transparent; } }
+.chip { height: 7px; margin: 0 4px; border-radius: 99px; overflow: hidden; font-size: 0; }
+.chip.from-prev { margin-left: -2px; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.chip.to-next { margin-right: -2px; border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.more { font-size: 0.7rem; color: var(--soft); }
+@media (min-width: 640px) {
+	.board { padding: 18px; }
+	.day { min-height: 98px; }
+	.chip { height: auto; font-size: 0.75rem; line-height: 1.7; padding: 0 6px; white-space: nowrap; text-align: left; text-overflow: ellipsis; }
+}
+
+/* รายการนัด */
+.agenda { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.agendabar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+.event { display: flex; background: var(--paper); border: 2px solid var(--line); border-radius: 22px; overflow: hidden; }
+.stub { flex: none; width: 66px; padding-top: 14px; text-align: center; border-right: 2px dashed var(--ink); }
+.stub strong { display: block; font: 700 1.8rem/1.1 var(--display); }
+.event .body { flex: 1; min-width: 0; display: grid; gap: 6px; padding: 14px; overflow-wrap: anywhere; }
+.when { color: var(--soft); font-weight: 600; }
+.note { white-space: pre-wrap; background: var(--bg); border-radius: 12px; padding: 6px 10px; }
+.count { font-weight: 600; margin-top: 4px; }
+.people { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.people li { display: flex; align-items: center; gap: 10px; }
+.rsvp { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.rsvp button[aria-pressed="true"] { border-color: var(--ink); font-weight: 600; }
+.rsvp .yes[aria-pressed="true"] { background: var(--mint); }
+.rsvp .maybe[aria-pressed="true"] { background: var(--butter); }
+.rsvp .no[aria-pressed="true"] { background: var(--pink); }
+.owner { display: flex; gap: 16px; }
+
+/* หน้าต่างสร้าง/แก้ไขนัด */
+dialog {
+	width: min(480px, calc(100% - 24px));
+	max-height: 90dvh;
+	border: 2px solid var(--ink);
+	border-radius: 28px;
+	padding: 20px;
+	color: var(--ink);
+	background: var(--paper);
+}
+dialog::backdrop { background: rgb(53 40 95 / 0.45); }
+dialog header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.row + .hint { margin-top: -8px; }
+fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+legend { font-weight: 600; margin-bottom: 6px; }
+.friend { display: flex; align-items: center; gap: 8px; border: 2px solid var(--line); border-radius: 999px; padding: 4px 14px 4px 10px; cursor: pointer; }
+.friend:has(:checked) { border-color: var(--grape); background: var(--bg); }
+.friend input { width: auto; accent-color: var(--grape); }
+
+/* หน้ารหัสผ่านและ admin */
+.panel { background: var(--paper); border: 2px solid var(--line); border-radius: 28px; padding: 20px; max-width: 440px; }
+.admin { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+.admin .panel { flex: 1 1 300px; }
+.panel h2 { margin-bottom: 14px; }
+.panel form + button { margin-top: 12px; }
+label.check { display: flex; align-items: center; gap: 8px; }
+label.check input { width: auto; accent-color: var(--grape); }
+
+/* หน้า login: ปฏิทินฉีก */
+.login { min-height: 100dvh; display: grid; place-items: center; }
+.pad { width: min(380px, 100%); display: grid; gap: 18px; text-align: center; }
+.pad form { text-align: left; }
+.tearoff {
+	position: relative;
+	justify-self: center;
+	width: 190px;
+	margin-top: 12px;
+	background: var(--paper);
+	border: 2px solid var(--ink);
+	border-radius: 20px;
+	box-shadow: 8px 8px 0 var(--pink), 16px 16px 0 var(--butter);
+	rotate: -3deg;
+	overflow: hidden;
+	margin-bottom: 12px;
+}
+.tearoff span { display: block; font-weight: 600; padding: 4px; }
+.tearoff span:first-child { background: var(--grape); color: #fff; padding: 8px; border-bottom: 2px solid var(--ink); }
+.tearoff strong { display: block; font: 700 5.5rem/1.15 var(--display); }
